@@ -63,35 +63,35 @@ footer{text-align:center;color:#687466;font-size:10px;padding:16px 5px 6px}
 <header><div class="logo">₺</div><div class="brand"><div class="eyebrow">KİŞİSEL FİNANS</div><h1>Konut Finans</h1></div></header>
 <section class="hero">
 <div class="hero-label">TAHMİNİ AYLIK TAKSİT</div>
-<div class="hero-amount" id="monthlyPayment">₺59.025</div>
-<div class="hero-meta"><span id="termSummary">120 ay vade</span><span class="dot"></span><span id="rateSummary">Aylık %2,85</span></div>
+<div class="hero-amount" id="monthlyPayment">₺0</div>
+<div class="hero-meta"><span id="termSummary">0 ay vade</span><span class="dot"></span><span id="rateSummary">Aylık %0,00</span></div>
 </section>
 
 <section class="card">
 <div class="card-head"><div class="head-left"><span class="num">01</span><h2>Kredi detayları</h2></div><button class="reset" id="reset">Varsayılana dön ↺</button></div>
 <div class="field">
 <div class="label-row"><label for="loan">Kredi tutarı</label><span class="helper">TL</span></div>
-<div class="input-shell"><span class="prefix">₺</span><input id="loan" type="text" inputmode="numeric" autocomplete="off" value="2.000.000"></div>
-<div class="range-wrap"><input id="loanRange" type="range" min="0" max="5000000" step="10000" value="2000000"><div class="range-labels"><span>₺0</span><span>₺5.000.000</span></div></div>
+<div class="input-shell"><span class="prefix">₺</span><input id="loan" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div class="range-wrap"><input id="loanRange" type="range" min="0" max="5000000" step="10000" value="0"><div class="range-labels"><span>₺0</span><span>₺5.000.000</span></div></div>
 </div>
 <div class="field">
 <div class="label-row"><label for="rate">Aylık faiz oranı</label><span class="helper">İstediğin gibi değiştir</span></div>
-<div class="input-shell"><input id="rate" type="number" min="0" max="20" step="0.01" value="2.85" inputmode="decimal"><span class="suffix">%</span></div>
-<div class="range-wrap"><input id="rateRange" type="range" min="0" max="8" step="0.01" value="2.85"><div class="range-labels"><span>%0</span><span>%8</span></div></div>
+<div class="input-shell"><input id="rate" type="number" min="0" max="20" step="0.01" value="0" inputmode="decimal"><span class="suffix">%</span></div>
+<div class="range-wrap"><input id="rateRange" type="range" min="0" max="8" step="0.01" value="0"><div class="range-labels"><span>%0</span><span>%8</span></div></div>
 </div>
 <div class="field">
 <div class="label-row"><label for="term">Vade süresi</label><span class="helper">En fazla 180 ay</span></div>
-<div class="term-input-row"><div class="input-shell"><input id="term" type="number" min="1" max="180" step="1" value="120" inputmode="numeric"><span class="suffix">AY</span></div><span class="term-unit" id="termWords">10 YIL</span></div>
-<div class="quick"><button type="button" data-term="60">60 AY</button><button type="button" data-term="120" class="active">120 AY</button><button type="button" data-term="180">180 AY</button></div>
-<div class="range-wrap"><input id="termRange" type="range" min="1" max="180" step="1" value="120"><div class="range-labels"><span>1 ay</span><span>180 ay</span></div></div>
+<div class="term-input-row"><div class="input-shell"><input id="term" type="number" min="0" max="180" step="1" value="0" inputmode="numeric"><span class="suffix">AY</span></div><span class="term-unit" id="termWords">0 AY</span></div>
+<div class="quick"><button type="button" data-term="60">60 AY</button><button type="button" data-term="120">120 AY</button><button type="button" data-term="180">180 AY</button></div>
+<div class="range-wrap"><input id="termRange" type="range" min="0" max="180" step="1" value="0"><div class="range-labels"><span>0 ay</span><span>180 ay</span></div></div>
 </div>
 </section>
 
 <section class="card">
 <div class="card-head"><div class="head-left"><span class="num">02</span><h2>Satın alma bütçesi</h2></div></div>
 <div class="two">
-<div class="field"><div class="label-row"><label for="price">Ev satış fiyatı</label></div><div class="input-shell"><span class="prefix">₺</span><input id="price" type="text" inputmode="numeric" autocomplete="off" value="2.200.000"></div></div>
-<div class="field"><div class="label-row"><label for="cash">Peşinat / hazır para</label></div><div class="input-shell"><span class="prefix">₺</span><input id="cash" type="text" inputmode="numeric" autocomplete="off" value="200.000"></div></div>
+<div class="field"><div class="label-row"><label for="price">Ev satış fiyatı</label></div><div class="input-shell"><span class="prefix">₺</span><input id="price" type="text" inputmode="numeric" autocomplete="off" value="0"></div></div>
+<div class="field"><div class="label-row"><label for="cash">Peşinat / hazır para</label></div><div class="input-shell"><span class="prefix">₺</span><input id="cash" type="text" inputmode="numeric" autocomplete="off" value="0"></div></div>
 </div>
 <div class="budget">
 <div class="metric"><span>Satış fiyatından kalan</span><strong id="gap">₺0</strong></div>
@@ -136,12 +136,12 @@ function paintRange(el){const min=Number(el.min),max=Number(el.max),v=Number(el.
 function calc(){
  const p=val('loan'),r=val('rate')/100;
  const rawTerm=$('term').value.trim();
- const entered=rawTerm===''?1:Number(rawTerm);
- const n=Math.max(1,Math.min(180,Math.round(Number.isFinite(entered)?entered:1)));
+ const entered=rawTerm===''?0:Number(rawTerm);
+ const n=Math.max(0,Math.min(180,Math.round(Number.isFinite(entered)?entered:0)));
  $('termRange').value=n;
  $('loanRange').value=Math.min(5000000,p);
  $('rateRange').value=Math.min(8,val('rate'));
- const m=r===0?p/n:p*r/(1-Math.pow(1+r,-n)),total=m*n,price=val('price'),cash=val('cash');
+ const m=n===0?0:(r===0?p/n:p*r/(1-Math.pow(1+r,-n))),total=m*n,price=val('price'),cash=val('cash');
  $('monthlyPayment').textContent=fmt(m);
  $('termSummary').textContent=n+' ay vade';
  $('rateSummary').textContent='Aylık %'+val('rate').toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -163,10 +163,10 @@ $('loanRange').addEventListener('input',e=>{$('loan').value=Number(e.target.valu
 $('rate').addEventListener('input',()=>{if(val('rate')<=8)$('rateRange').value=val('rate');calc()});
 $('rateRange').addEventListener('input',e=>{$('rate').value=e.target.value;calc()});
 $('term').addEventListener('input',()=>{if($('term').value.trim()===''){return}calc()});
-$('term').addEventListener('blur',()=>{const raw=$('term').value.trim();const n=Math.max(1,Math.min(180,Math.round(Number(raw)||1)));$('term').value=n;calc()});
+$('term').addEventListener('blur',()=>{const raw=$('term').value.trim();const n=Math.max(0,Math.min(180,Math.round(Number(raw)||0)));$('term').value=n;calc()});
 $('termRange').addEventListener('input',e=>{$('term').value=e.target.value;calc()});
 document.querySelectorAll('[data-term]').forEach(b=>b.addEventListener('click',()=>{$('term').value=b.dataset.term;calc()}));
-$('reset').addEventListener('click',()=>{ $('loan').value='2.000.000';$('rate').value=2.85;$('term').value=120;$('price').value='2.200.000';$('cash').value='200.000';calc()});
+$('reset').addEventListener('click',()=>{ $('loan').value='0';$('rate').value=0;$('term').value=0;$('price').value='0';$('cash').value='0';calc()});
 calc();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 })();
